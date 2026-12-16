@@ -8,8 +8,7 @@ RUN apt-get update && apt-get install -y \
 WORKDIR /app
 COPY . .
 
-RUN pip install --no-cache-dir torch torchvision --index-url https://pytorch.org
 RUN pip install --no-cache-dir -r requirements.txt
 
 EXPOSE 7860
-CMD gunicorn -b 0.0.0.0:${PORT:-7860} --workers 1 --timeout 120 app:app
+CMD gunicorn -b 0.0.0.0:${PORT:-7860} --timeout 120 app:app
