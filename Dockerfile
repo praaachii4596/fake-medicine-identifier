@@ -9,6 +9,7 @@ WORKDIR /app
 COPY . .
 
 RUN pip install --no-cache-dir -r requirements.txt
+RUN python -c "import easyocr; easyocr.Reader(['en'], gpu=False)"
 
 EXPOSE 7860
-CMD gunicorn -b 0.0.0.0:${PORT:-7860} --timeout 120 app:app
+CMD gunicorn -b 0.0.0.0:${PORT:-7860} --workers 1 --threads 2 --timeout 120 app:app
